@@ -386,11 +386,20 @@
   .tree-wrap { background: var(--deep-3); color: var(--on-deep); border-radius: 14px; overflow: hidden; }
   .tree-top { padding: 12px 18px; border-bottom: 1px solid var(--line-dark); font: 500 .8125rem/1.4 var(--mono); color: var(--on-deep-soft); overflow-x: auto; white-space: nowrap; }
   .tree-top b { color: var(--orange); font-weight: 600; }
-  .trees { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 32px; padding: 22px 18px 26px; }
-  .tree { margin: 0; font: 400 .875rem/1.75 var(--mono); white-space: pre; overflow-x: auto; }
-  .tree .g { color: var(--orange); font-weight: 600; }
-  .tree .p { color: #3D6080; }
-  .tree.ai .g { color: var(--orange); }
+  .deps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 56px; padding: 28px clamp(18px, 3vw, 36px) 8px; }
+  .dep h3 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; font: 600 1.25rem/1.2 var(--display); color: var(--orange); }
+  .dep ul { list-style: none; margin: 0; padding: 0; }
+  .dep li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 4px 12px; padding: 7px 0; border-bottom: 1px solid rgba(36, 72, 107, .55); }
+  .dep li:last-child { border-bottom: 0; }
+  .dep .br { font: 400 .875rem/1 var(--mono); color: #3D6080; white-space: pre; }
+  .dep .name { font-weight: 500; }
+  .dep .use { font-size: .875rem; color: var(--on-deep-soft); text-align: right; }
+  .tree-foot { margin: 0; padding: 14px clamp(18px, 3vw, 36px) 20px; font: 500 .8125rem/1.4 var(--mono); color: #7FB77E; }
+  @media (max-width: 900px) { .deps { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) {
+    .dep li { grid-template-columns: auto minmax(0, 1fr); }
+    .dep .use { grid-column: 2; text-align: left; }
+  }
 
   /* ---------- contact ---------- */
   .contact h2 { margin: 0 0 22px; font: 800 clamp(2.5rem, 7.5vw, 6rem)/.95 var(--display); letter-spacing: -0.04em; max-width: 13ch; }
@@ -679,38 +688,59 @@
   <section class="sec wrap on-paper" id="habilidades">
     <div class="sec-head">
       <h2>Habilidades</h2>
-      <p>Organizadas do jeito que o Maven mostra as dependências de um projeto.</p>
+      <p>Organizadas do jeito que o Maven mostra as dependências de um projeto, com onde usei cada uma.</p>
     </div>
     <div class="tree-wrap">
       <div class="tree-top"><b>$</b> mvn dependency:tree<br>[INFO] br.dev.vinicius:portfolio:jar:2026</div>
-      <div class="trees">
-<pre class="tree ai"><span class="p">+-</span> <span class="g">inteligencia-artificial</span>
-<span class="p">|  +-</span> IA generativa e LLMs
-<span class="p">|  +-</span> LangChain4j
-<span class="p">|  +-</span> Google Gemini API
-<span class="p">|  +-</span> Function Calling
-<span class="p">|  +-</span> Engenharia de prompt
-<span class="p">|  \-</span> Claude, Cursor, Antigravity</pre>
-<pre class="tree"><span class="p">+-</span> <span class="g">linguagens-e-frameworks</span>
-<span class="p">|  +-</span> Java 17 e 21
-<span class="p">|  +-</span> Spring Boot, Spring Data JPA
-<span class="p">|  +-</span> Spring Security + JWT
-<span class="p">|  +-</span> Quarkus
-<span class="p">|  +-</span> SQL, TypeScript
-<span class="p">|  \-</span> Angular</pre>
-<pre class="tree"><span class="p">+-</span> <span class="g">dados-e-arquitetura</span>
-<span class="p">|  +-</span> PostgreSQL, MySQL, MongoDB
-<span class="p">|  +-</span> APIs REST
-<span class="p">|  +-</span> Microsserviços
-<span class="p">|  +-</span> Kafka, RabbitMQ
-<span class="p">|  \-</span> Clean Architecture, SOLID</pre>
-<pre class="tree"><span class="p">\-</span> <span class="g">ferramentas</span>
-<span class="p">   +-</span> Docker
-<span class="p">   +-</span> Git e GitHub
-<span class="p">   +-</span> Maven
-<span class="p">   +-</span> JUnit 5, Mockito
-<span class="p">   \-</span> AWS, Azure</pre>
+      <div class="deps">
+        <section class="dep">
+          <h3><span class="br" aria-hidden="true">+-</span>Inteligência artificial</h3>
+          <ul>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">IA generativa e LLMs</span><span class="use">FoodAI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">LangChain4j</span><span class="use">FoodAI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Google Gemini API</span><span class="use">FoodAI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Function Calling</span><span class="use">FoodAI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Engenharia de prompt</span></li>
+            <li><span class="br" aria-hidden="true">|  \-</span><span class="name">Claude, Cursor e Antigravity</span><span class="use">freelancer, dia a dia</span></li>
+          </ul>
+        </section>
+        <section class="dep">
+          <h3><span class="br" aria-hidden="true">+-</span>Linguagens e frameworks</h3>
+          <ul>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Java 17 e 21</span><span class="use">todos os projetos</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Spring Boot</span><span class="use">freelancer, ICTI, FoodAI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Spring Data JPA</span><span class="use">ICTI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Spring Security com JWT</span><span class="use">ICTI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Quarkus</span><span class="use">Banking-Service</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">SQL</span><span class="use">ICTI</span></li>
+            <li><span class="br" aria-hidden="true">|  \-</span><span class="name">Angular e TypeScript</span><span class="use">freelancer</span></li>
+          </ul>
+        </section>
+        <section class="dep">
+          <h3><span class="br" aria-hidden="true">+-</span>Dados e arquitetura</h3>
+          <ul>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">PostgreSQL</span><span class="use">ICTI, Banking-Service</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">MySQL</span><span class="use">FoodAI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">MongoDB</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">APIs REST</span><span class="use">freelancer, ICTI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Microsserviços</span><span class="use">Banking-Service</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Kafka e RabbitMQ</span><span class="use">Banking-Service</span></li>
+            <li><span class="br" aria-hidden="true">|  \-</span><span class="name">Clean Architecture e SOLID</span><span class="use">CleanArchitectureCrudUsuarios</span></li>
+          </ul>
+        </section>
+        <section class="dep">
+          <h3><span class="br" aria-hidden="true">\-</span>Ferramentas e nuvem</h3>
+          <ul>
+            <li><span class="br" aria-hidden="true">   +-</span><span class="name">Docker</span><span class="use">freelancer, FoodAI, Banking-Service</span></li>
+            <li><span class="br" aria-hidden="true">   +-</span><span class="name">Git e GitHub</span><span class="use">freelancer</span></li>
+            <li><span class="br" aria-hidden="true">   +-</span><span class="name">Maven</span></li>
+            <li><span class="br" aria-hidden="true">   +-</span><span class="name">JUnit 5 e Mockito</span><span class="use">CleanArchitectureCrudUsuarios</span></li>
+            <li><span class="br" aria-hidden="true">   +-</span><span class="name">Micrometer</span><span class="use">Banking-Service</span></li>
+            <li><span class="br" aria-hidden="true">   \-</span><span class="name">AWS e Azure</span></li>
+          </ul>
+        </section>
       </div>
+      <p class="tree-foot">[INFO] BUILD SUCCESS</p>
     </div>
   </section>
 
