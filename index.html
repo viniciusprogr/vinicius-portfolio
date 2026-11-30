@@ -65,7 +65,7 @@
   .bar nav { display: flex; gap: 22px; font-size: .9375rem; }
   .bar nav a { text-decoration: none; opacity: .78; }
   .bar nav a:hover { opacity: 1; }
-  .menu-btn { display: none; align-items: center; gap: 8px; border: 1.5px solid currentColor; background: transparent; color: inherit; border-radius: 999px; padding: 8px 14px; font: 600 .875rem/1 var(--body); cursor: pointer; }
+  .menu-btn { display: none; align-items: center; gap: 8px; border: 1.5px solid currentColor; background: transparent; color: inherit; border-radius: 8px; padding: 8px 14px; font: 600 .875rem/1 var(--body); cursor: pointer; }
   .menu-btn i, .menu-btn i::before, .menu-btn i::after { display: block; width: 14px; height: 2px; background: currentColor; border-radius: 2px; position: relative; content: ""; }
   .menu-btn i::before { position: absolute; top: -5px; }
   .menu-btn i::after { position: absolute; top: 5px; }
@@ -127,7 +127,6 @@
 
   .hero-copy { position: relative; z-index: 2; max-width: min(880px, 54%); pointer-events: none; }
   .hero-copy a, .hero-copy button { pointer-events: auto; }
-  .annotations { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 18px; padding: 0; list-style: none; font: 500 .9375rem/1.2 var(--mono); color: var(--orange); }
   .hero h1 {
     margin: 0;
     font: 800 clamp(2.4rem, min(8vw, 13vh), 8rem)/0.9 var(--display);
@@ -140,7 +139,7 @@
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
-    padding: 14px 22px; border-radius: 999px;
+    padding: 14px 22px; border-radius: 8px;
     font: 600 1rem/1 var(--body); text-decoration: none;
     border: 1.5px solid currentColor; background: transparent; color: inherit; cursor: pointer;
     transition: background .2s, color .2s, border-color .2s;
@@ -181,7 +180,6 @@
   /* Short landscape screens (phones turned sideways) */
   @media (orientation: landscape) and (max-height: 560px) {
     .hero { min-height: 0; padding-top: 76px; padding-bottom: 32px; }
-    .annotations { display: none; }
     .who { margin: 16px 0 18px; }
     .who .avatar { width: 48px; height: 48px; }
     .who p { font-size: 1rem; }
@@ -267,23 +265,19 @@
   .ai-groups { display: grid; gap: 56px; }
   .ai-group h3 { margin: 0 0 6px; font: 600 1.375rem/1.2 var(--display); }
   .ai-group > p { margin: 0 0 22px; color: var(--on-deep-soft); max-width: 62ch; }
-  .tools { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tool {
-    background: var(--deep-2); border: 1px solid var(--line-dark); border-radius: 12px;
-    padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0;
-  }
-  .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .tools { display: grid; gap: 40px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tool { border-top: 2px solid var(--orange); padding-top: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .tool-head { display: flex; align-items: baseline; gap: 12px; }
   .tool h4 { margin: 0; font: 800 1.75rem/1 var(--display); letter-spacing: -0.02em; }
-  .tool .where { font: 500 .75rem/1 var(--mono); color: var(--orange); border: 1px solid rgba(248,152,32,.45); border-radius: 999px; padding: 5px 9px; white-space: nowrap; }
+  .tool .where { font-size: .9375rem; color: var(--on-deep-soft); }
   .tool p { margin: 0; color: var(--on-deep-soft); }
   .tool ul { margin: 4px 0 0; padding-left: 18px; color: var(--on-deep); }
   .tool li { margin-bottom: 4px; }
-  @media (max-width: 960px) { .tools { grid-template-columns: 1fr; } }
+  @media (max-width: 960px) { .tools { grid-template-columns: 1fr; gap: 32px; } }
 
   .inside {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center;
-    border: 1px solid var(--orange); border-radius: 14px; padding: clamp(22px, 3vw, 36px);
-    background: linear-gradient(135deg, rgba(248,152,32,.12), rgba(248,152,32,0) 60%);
+    border-left: 3px solid var(--orange); padding: 4px 0 4px clamp(18px, 3vw, 32px);
   }
   .inside h4 { margin: 0 0 8px; font: 800 clamp(1.5rem, 3vw, 2rem)/1.1 var(--display); }
   .inside p { margin: 0; color: var(--on-deep-soft); }
@@ -303,7 +297,7 @@
   }
   .flow-steps b { display: block; font: 600 1.0625rem/1.3 var(--display); margin-bottom: 6px; }
   .flow-steps span { display: block; font-size: .9375rem; color: var(--on-deep-soft); }
-  .flow-steps em { display: block; margin-top: 10px; font: 500 .75rem/1.4 var(--mono); font-style: normal; color: var(--orange); }
+  .flow-steps em { display: block; margin-top: 10px; font: 500 .875rem/1.4 var(--body); font-style: normal; color: var(--orange); }
   @media (max-width: 960px) {
     .flow-steps { grid-template-columns: 1fr; gap: 26px; }
     .flow-steps li { border-top: 0; border-left: 2px solid var(--line-dark); padding: 0 0 0 30px; }
@@ -353,7 +347,7 @@
   .demo-log { list-style: none; margin: 0; padding: 16px; display: grid; gap: 10px; min-height: 330px; align-content: start; }
   .demo-log li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; font-size: .875rem; transition: opacity .35s, transform .35s; }
   .demo-log li.wait { opacity: 0; transform: translateY(6px); }
-  .demo-log .who-tag { font: 600 .6875rem/1.6 var(--mono); color: var(--on-deep-soft); padding-top: 2px; }
+  .demo-log .who-tag { font: 600 .8125rem/1.5 var(--body); color: var(--on-deep-soft); padding-top: 2px; }
   .demo-log .msg { background: var(--deep-2); border-radius: 8px; padding: 9px 12px; min-width: 0; overflow-wrap: anywhere; }
   .demo-log .msg.code { font: 400 .8125rem/1.5 var(--mono); background: transparent; border: 1px dashed var(--line-dark); white-space: pre-wrap; }
   .demo-log li.fn .who-tag { color: var(--orange); }
@@ -365,8 +359,8 @@
   }
   .demo-note { margin: 0; padding: 0 16px 14px; font-size: .75rem; color: var(--on-deep-soft); }
 
-  .projects { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .proj { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; min-width: 0; }
+  .projects { display: grid; gap: 32px 48px; margin-top: 56px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proj { border-top: 2px solid var(--ink); padding-top: 22px; display: flex; flex-direction: column; min-width: 0; }
   .proj h3 { margin: 0 0 4px; font: 600 1.5rem/1.2 var(--display); overflow-wrap: anywhere; }
   .proj .kind { margin: 0 0 14px; color: var(--ink-soft); }
   .proj p { margin: 0 0 14px; }
@@ -402,7 +396,6 @@
   .contact h2 { margin: 0 0 22px; font: 800 clamp(2.5rem, 7.5vw, 6rem)/.95 var(--display); letter-spacing: -0.04em; max-width: 13ch; }
   .contact .intro { display: flex; align-items: center; gap: 18px; margin: 0 0 36px; max-width: 640px; }
   .contact .intro p { margin: 0; color: var(--on-deep-soft); }
-  .contact .avatar { width: 76px; height: 76px; }
   .contact-list { list-style: none; padding: 0; margin: 48px 0 0; max-width: 760px; }
   .contact-list li { display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; flex-wrap: wrap; padding: 14px 0; border-bottom: 1px solid var(--line-dark); }
   .contact-list li > span:first-child { color: var(--on-deep-soft); }
@@ -443,9 +436,6 @@
   <div class="labels" id="labels" aria-hidden="true"></div>
 
   <div class="hero-copy">
-    <ul class="annotations" aria-label="Áreas">
-      <li>@Backend</li><li>@Java21</li><li>@Microsservicos</li><li>@IAGenerativa</li>
-    </ul>
     <h1>Vinicius de Santana Rodrigues</h1>
     <div class="who">
       <span class="avatar" data-photo>VR</span>
@@ -476,7 +466,6 @@
       <span class="avatar big" data-photo>VR</span>
       <div>
         <h2>Sobre mim</h2>
-        <p>Vinicius de Santana Rodrigues, desenvolvedor backend Java</p>
       </div>
     </div>
     <div class="about">
@@ -539,7 +528,7 @@
         <p>Cada uma entra num momento diferente do trabalho.</p>
         <div class="tools">
           <article class="tool">
-            <div class="tool-head"><h4>Claude</h4><span class="where">conversa</span></div>
+            <div class="tool-head"><h4>Claude</h4><span class="where">no chat</span></div>
             <p>Para pensar junto antes e depois do código.</p>
             <ul>
               <li>Discutir a arquitetura e as alternativas</li>
@@ -548,7 +537,7 @@
             </ul>
           </article>
           <article class="tool">
-            <div class="tool-head"><h4>Cursor</h4><span class="where">editor</span></div>
+            <div class="tool-head"><h4>Cursor</h4><span class="where">no editor</span></div>
             <p>Dentro do editor, com o contexto do projeto aberto.</p>
             <ul>
               <li>Autocompletar e editar trechos de código</li>
@@ -557,7 +546,7 @@
             </ul>
           </article>
           <article class="tool">
-            <div class="tool-head"><h4>Antigravity</h4><span class="where">agentes</span></div>
+            <div class="tool-head"><h4>Antigravity</h4><span class="where">com agentes</span></div>
             <p>IDE do Google com agentes para tarefas de várias etapas.</p>
             <ul>
               <li>Delegar tarefas maiores a um agente</li>
@@ -728,7 +717,6 @@
   <section class="sec wrap on-deep contact" id="contato">
     <h2>Vamos conversar sobre a sua vaga.</h2>
     <div class="intro">
-      <span class="avatar" data-photo>VR</span>
       <p>Estou disponível para estágio em desenvolvimento de software e IA. O jeito mais rápido de falar comigo é pelo LinkedIn ou por e-mail.</p>
     </div>
     <div class="actions">
@@ -839,10 +827,10 @@
     [...qs.children].forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
     const s = scenarios[i];
     const rows = [
-      row('', 'USUÁRIO', s.q),
-      row('fn', 'GEMINI CHAMA', s.fn, true),
-      row('', 'JAVA + MYSQL', s.res, true),
-      row('ans', 'RESPOSTA', s.a)
+      row('', 'Usuário', s.q),
+      row('fn', 'Gemini chama', s.fn, true),
+      row('', 'Java + MySQL', s.res, true),
+      row('ans', 'Resposta', s.a)
     ];
     log.replaceChildren(...rows);
     if (!animate || reduce) return;
