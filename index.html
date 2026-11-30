@@ -358,6 +358,20 @@
     .demo-top { flex-direction: column; align-items: flex-start; gap: 2px; }
   }
   .demo-note { margin: 0; padding: 0 16px 14px; font-size: .75rem; color: var(--on-deep-soft); }
+  .feature + .feature { margin-top: 0; }
+  .feature .repo { margin-top: 22px; }
+  .feature .facts-row { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; padding: 0; list-style: none; font-size: .9375rem; color: var(--on-deep-soft); }
+  .feature .facts-row b { color: var(--on-deep); font: 600 1.125rem/1 var(--display); margin-right: 4px; }
+  .rank { width: 100%; border-collapse: collapse; font-size: .8125rem; }
+  .rank th { text-align: right; font-weight: 500; color: var(--on-deep-soft); padding: 0 0 6px 8px; }
+  .rank th:first-child, .rank td:first-child { text-align: left; padding-left: 0; }
+  .rank td { text-align: right; padding: 7px 0 7px 8px; border-top: 1px solid var(--line-dark); font-variant-numeric: tabular-nums; }
+  .rank td.score { color: var(--orange); font-weight: 600; }
+  .rank tr:first-child td:first-child::before { content: "1º "; color: var(--orange); font-weight: 600; }
+  .formula { margin: 8px 0 0; font: 400 .75rem/1.5 var(--mono); color: var(--on-deep-soft); }
+  .demo-log li.stop .msg { background: #FDE8E4; color: #7A1A0C; font-weight: 500; }
+  .demo-log li.stop .who-tag { color: #F3A091; }
+  @media (max-width: 560px) { .rank .opt { display: none; } }
 
   .projects { display: grid; gap: 32px 48px; margin-top: 56px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .proj { border-top: 2px solid var(--ink); padding-top: 22px; display: flex; flex-direction: column; min-width: 0; }
@@ -629,8 +643,36 @@
   <section class="sec wrap on-paper" id="projetos">
     <div class="sec-head">
       <h2>Projetos</h2>
-      <p>Do assistente com IA generativa a um sistema bancário orientado a eventos.</p>
+      <p>De uma plataforma de recomendação de saúde com IA a um sistema bancário orientado a eventos.</p>
     </div>
+
+    <article class="feature" id="docmatch">
+      <div>
+        <h3>DocMatch</h3>
+        <p class="kind">Smart Health Recommendation: hospitais e médicos por linguagem natural</p>
+        <ul class="pts">
+          <li>O usuário escreve "quero um cardiologista perto de mim". A IA (LangChain4j) só extrai a intenção; distância, filtros e ordenação são calculados pelo backend.</li>
+          <li>Ranking determinístico com pesos configuráveis: distância 40%, avaliação 30%, relevância 20% e especialidade 10%, com distância por Haversine.</li>
+          <li>Governança clínica no código: sinais de emergência param o fluxo antes do LLM e orientam a ligar para o SAMU (192). O sistema não sugere especialidade a partir de sintomas.</li>
+          <li>Cinco microsserviços atrás de um API Gateway com JWT, rate limiting e CORS; integração com a Google Places API protegida por circuit breaker, retry e cache em Redis.</li>
+          <li>Se o LLM estiver fora do ar ou sem chave, um extrator por regras assume e o sistema continua respondendo.</li>
+        </ul>
+        <ul class="facts-row" aria-label="Números do projeto">
+          <li><b>5</b>microsserviços</li>
+          <li><b>38</b>classes de teste</li>
+          <li><b>10</b>sprints do MVP</li>
+        </ul>
+        <ul class="chips"><li>Java 21</li><li>Spring Boot 3.5</li><li>LangChain4j</li><li>Spring Cloud Gateway</li><li>PostgreSQL</li><li>Flyway</li><li>Redis</li><li>Resilience4j</li><li>Docker</li><li>GitHub Actions</li></ul>
+        <p class="repo"><a class="btn line" href="https://github.com/viniciusprogr/DocMatch/tree/develop" target="_blank" rel="noopener">Ver código no GitHub</a></p>
+      </div>
+
+      <div class="demo" aria-labelledby="dm-title">
+        <div class="demo-top"><b id="dm-title">O que acontece com cada pedido</b><span>escolha um pedido</span></div>
+        <div class="demo-qs" id="dm-qs" role="group" aria-label="Pedidos de exemplo"></div>
+        <ol class="demo-log" id="dm-log" aria-live="polite"></ol>
+        <p class="demo-note">Simulação com estabelecimentos fictícios, como o modo <code>MAPS_PROVIDER=mock</code> do projeto.</p>
+      </div>
+    </article>
 
     <article class="feature">
       <div>
@@ -696,9 +738,10 @@
         <section class="dep">
           <h3><span class="br" aria-hidden="true">+-</span>Inteligência artificial</h3>
           <ul>
-            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">IA generativa e LLMs</span><span class="use">FoodAI</span></li>
-            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">LangChain4j</span><span class="use">FoodAI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">IA generativa e LLMs</span><span class="use">DocMatch, FoodAI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">LangChain4j</span><span class="use">DocMatch, FoodAI</span></li>
             <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Google Gemini API</span><span class="use">FoodAI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Google Places API</span><span class="use">DocMatch</span></li>
             <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Function Calling</span><span class="use">FoodAI</span></li>
             <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Engenharia de prompt</span></li>
             <li><span class="br" aria-hidden="true">|  \-</span><span class="name">Claude, Cursor e Antigravity</span><span class="use">freelancer, dia a dia</span></li>
@@ -708,9 +751,9 @@
           <h3><span class="br" aria-hidden="true">+-</span>Linguagens e frameworks</h3>
           <ul>
             <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Java 17 e 21</span><span class="use">todos os projetos</span></li>
-            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Spring Boot</span><span class="use">freelancer, ICTI, FoodAI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Spring Boot</span><span class="use">DocMatch, FoodAI, ICTI, freelancer</span></li>
             <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Spring Data JPA</span><span class="use">ICTI</span></li>
-            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Spring Security com JWT</span><span class="use">ICTI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Spring Security com JWT</span><span class="use">DocMatch, ICTI</span></li>
             <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Quarkus</span><span class="use">Banking-Service</span></li>
             <li><span class="br" aria-hidden="true">|  +-</span><span class="name">SQL</span><span class="use">ICTI</span></li>
             <li><span class="br" aria-hidden="true">|  \-</span><span class="name">Angular e TypeScript</span><span class="use">freelancer</span></li>
@@ -719,23 +762,26 @@
         <section class="dep">
           <h3><span class="br" aria-hidden="true">+-</span>Dados e arquitetura</h3>
           <ul>
-            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">PostgreSQL</span><span class="use">ICTI, Banking-Service</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">PostgreSQL e Flyway</span><span class="use">DocMatch, ICTI, Banking-Service</span></li>
             <li><span class="br" aria-hidden="true">|  +-</span><span class="name">MySQL</span><span class="use">FoodAI</span></li>
             <li><span class="br" aria-hidden="true">|  +-</span><span class="name">MongoDB</span></li>
-            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">APIs REST</span><span class="use">freelancer, ICTI</span></li>
-            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Microsserviços</span><span class="use">Banking-Service</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">APIs REST</span><span class="use">DocMatch, ICTI, freelancer</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Microsserviços e API Gateway</span><span class="use">DocMatch, Banking-Service</span></li>
             <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Kafka e RabbitMQ</span><span class="use">Banking-Service</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Redis</span><span class="use">DocMatch</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Resilience4j: circuit breaker e retry</span><span class="use">DocMatch</span></li>
             <li><span class="br" aria-hidden="true">|  \-</span><span class="name">Clean Architecture e SOLID</span><span class="use">CleanArchitectureCrudUsuarios</span></li>
           </ul>
         </section>
         <section class="dep">
           <h3><span class="br" aria-hidden="true">\-</span>Ferramentas e nuvem</h3>
           <ul>
-            <li><span class="br" aria-hidden="true">   +-</span><span class="name">Docker</span><span class="use">freelancer, FoodAI, Banking-Service</span></li>
-            <li><span class="br" aria-hidden="true">   +-</span><span class="name">Git e GitHub</span><span class="use">freelancer</span></li>
-            <li><span class="br" aria-hidden="true">   +-</span><span class="name">Maven</span></li>
-            <li><span class="br" aria-hidden="true">   +-</span><span class="name">JUnit 5 e Mockito</span><span class="use">CleanArchitectureCrudUsuarios</span></li>
-            <li><span class="br" aria-hidden="true">   +-</span><span class="name">Micrometer</span><span class="use">Banking-Service</span></li>
+            <li><span class="br" aria-hidden="true">   +-</span><span class="name">Docker e Docker Compose</span><span class="use">DocMatch, FoodAI, Banking-Service</span></li>
+            <li><span class="br" aria-hidden="true">   +-</span><span class="name">Git, GitHub e GitFlow</span><span class="use">DocMatch, freelancer</span></li>
+            <li><span class="br" aria-hidden="true">   +-</span><span class="name">GitHub Actions (CI)</span><span class="use">DocMatch</span></li>
+            <li><span class="br" aria-hidden="true">   +-</span><span class="name">Maven</span><span class="use">DocMatch</span></li>
+            <li><span class="br" aria-hidden="true">   +-</span><span class="name">JUnit 5, Mockito e Testcontainers</span><span class="use">DocMatch, CleanArchitectureCrudUsuarios</span></li>
+            <li><span class="br" aria-hidden="true">   +-</span><span class="name">Micrometer e Prometheus</span><span class="use">DocMatch, Banking-Service</span></li>
             <li><span class="br" aria-hidden="true">   \-</span><span class="name">AWS e Azure</span></li>
           </ul>
         </section>
@@ -815,6 +861,90 @@
   }
   btn.addEventListener('click', accept);
   btn.addEventListener('keydown', e => { if (e.key === 'Tab' && !e.shiftKey && !btn.disabled) { e.preventDefault(); accept(); } });
+})();
+
+/* ---------- DocMatch demo: intent, governance and deterministic ranking ---------- */
+(function () {
+  const W = { d: .40, r: .30, rel: .20, e: .10 };
+  const places = [
+    { n: 'Hospital Vila Aurora', km: '0,8 km', d: .92, r: .84, rel: .70, e: 1 },
+    { n: 'Hospital Santa Clara', km: '1,6 km', d: .80, r: .72, rel: .88, e: .5 },
+    { n: 'Clínica Cardio Paulista', km: '3,1 km', d: .61, r: .96, rel: .55, e: 1 }
+  ];
+  const score = p => p.d * W.d + p.r * W.r + p.rel * W.rel + p.e * W.e;
+  const fmt = v => v.toFixed(2).replace('.', ',');
+  const scenarios = [
+    { q: 'Quero um cardiologista perto de mim', kind: 'rank',
+      intent: '{ "tipo": "DOCTOR", "especialidade": "cardiologia", "raioKm": 5 }',
+      a: 'Hospital Vila Aurora, a 0,8 km, é a melhor opção para cardiologia perto de você.' },
+    { q: 'Estou com dor forte no peito', kind: 'stop',
+      intent: 'Detector de emergência (por regras, antes do LLM): sinal encontrado',
+      a: 'Ligue imediatamente para o SAMU (192) ou procure o pronto-socorro mais próximo. Não aguarde uma recomendação.' },
+    { q: 'Tenho palpitações, o que faço?', kind: 'clarify',
+      intent: '{ "status": "NEEDS_CLARIFICATION" }',
+      a: 'Posso encontrar hospitais ou médicos por especialidade perto de você. Não indico especialidade a partir de sintomas, porque isso seria uma avaliação clínica.' }
+  ];
+  const qs = document.getElementById('dm-qs');
+  const log = document.getElementById('dm-log');
+  if (!qs || !log) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timers = [];
+
+  function row(cls, tag, content, code) {
+    const li = document.createElement('li');
+    li.className = cls;
+    const t = document.createElement('span'); t.className = 'who-tag'; t.textContent = tag;
+    const m = document.createElement('div'); m.className = 'msg' + (code ? ' code' : '');
+    if (typeof content === 'string') m.textContent = content; else m.append(content);
+    li.append(t, m);
+    return li;
+  }
+  function rankTable() {
+    const frag = document.createDocumentFragment();
+    const table = document.createElement('table');
+    table.className = 'rank';
+    table.innerHTML = '<thead><tr><th scope="col">Local</th><th scope="col">Dist.</th><th scope="col" class="opt">Aval.</th><th scope="col" class="opt">Relev.</th><th scope="col" class="opt">Espec.</th><th scope="col">Score</th></tr></thead>';
+    const tb = document.createElement('tbody');
+    [...places].sort((a, b) => score(b) - score(a)).forEach(p => {
+      const tr = document.createElement('tr');
+      [[p.n + ' (' + p.km + ')', ''], [fmt(p.d), ''], [fmt(p.r), 'opt'], [fmt(p.rel), 'opt'], [fmt(p.e), 'opt'], [fmt(score(p)), 'score']]
+        .forEach(([v, c]) => { const td = document.createElement('td'); td.textContent = v; if (c) td.className = c; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+    table.appendChild(tb);
+    const f = document.createElement('p');
+    f.className = 'formula';
+    f.textContent = 'score = dist × 0,40 + aval × 0,30 + relev × 0,20 + espec × 0,10';
+    frag.append(table, f);
+    return frag;
+  }
+  function run(i, animate) {
+    timers.forEach(clearTimeout); timers = [];
+    [...qs.children].forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    const s = scenarios[i];
+    const rows = [row('', 'Usuário', s.q)];
+    if (s.kind === 'rank') {
+      rows.push(row('fn', 'IA extrai', s.intent, true));
+      rows.push(row('', 'Backend ordena', rankTable()));
+      rows.push(row('ans', 'Resposta', s.a));
+    } else if (s.kind === 'stop') {
+      rows.push(row('fn', 'Antes da IA', s.intent));
+      rows.push(row('stop', 'Fluxo parado', s.a));
+    } else {
+      rows.push(row('fn', 'IA extrai', s.intent, true));
+      rows.push(row('ans', 'Resposta', s.a));
+    }
+    log.replaceChildren(...rows);
+    if (!animate || reduce) return;
+    rows.forEach((r, k) => { if (k) { r.classList.add('wait'); timers.push(setTimeout(() => r.classList.remove('wait'), k * 650)); } });
+  }
+  scenarios.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = s.q;
+    b.addEventListener('click', () => run(i, true));
+    qs.appendChild(b);
+  });
+  run(0, false);
 })();
 
 /* ---------- FoodAI function-calling demo ---------- */

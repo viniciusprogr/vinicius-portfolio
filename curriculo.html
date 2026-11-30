@@ -81,6 +81,17 @@
 
   <h2>Projetos de Inteligência Artificial</h2>
   <div class="item">
+    <h3>DocMatch: recomendação de hospitais e médicos com IA</h3>
+    <p class="stack">Java 21, Spring Boot 3.5, LangChain4j, Spring Cloud Gateway, PostgreSQL, Flyway, Redis, Resilience4j, Docker, GitHub Actions</p>
+    <ul class="b">
+      <li>Plataforma em cinco microsserviços que recebe pedidos em linguagem natural e recomenda hospitais e médicos próximos, usando a Google Places API.</li>
+      <li>A IA (LangChain4j) apenas extrai a intenção; o backend calcula distância (Haversine), filtros e um ranking determinístico com pesos configuráveis.</li>
+      <li>Governança clínica: detecção de emergência antes do LLM com orientação ao SAMU (192) e bloqueio de sugestão de especialidade a partir de sintomas.</li>
+      <li>API Gateway com JWT, rate limiting e CORS; circuit breaker, retry e cache em Redis; extrator por regras como alternativa quando o LLM falha.</li>
+      <li>38 classes de teste (incluindo Testcontainers) e CI no GitHub Actions com build das imagens Docker.</li>
+    </ul>
+  </div>
+  <div class="item">
     <h3>FoodAI: assistente virtual com IA generativa</h3>
     <p class="stack">Java, Spring Boot, LangChain4j, Google Gemini API, MySQL, Docker</p>
     <ul class="b">
