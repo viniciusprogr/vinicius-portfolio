@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Currículo de Vinicius de Santana Rodrigues</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0C2B48">
 <meta name="description" content="Currículo de Vinicius de Santana Rodrigues, desenvolvedor backend Java.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,7 +78,7 @@
   </header>
 
   <h2>Resumo profissional</h2>
-  <p>Desenvolvedor Backend Java com quase 3 anos de experiência em APIs REST, microsserviços e arquitetura de software. No trabalho, uso Java 17/21, Spring Boot, Spring Security, JWT e PostgreSQL; em projetos, apliquei Kafka, RabbitMQ e IA generativa. Resultados: aumento de 15% nas vendas de um cliente, APIs entregues para 2 clientes como freelancer e cerca de 10 endpoints publicados em produção. Pós-graduado em Arquitetura e Desenvolvimento Java pela FIAP, com foco em Clean Architecture, SOLID e testes unitários; no projeto CleanArchitectureCrudUsuarios, os testes com JUnit 5 e Mockito atingiram cerca de 80% de cobertura.</p>
+  <p>Desenvolvedor Backend Java com quase 3 anos de experiência em APIs REST, microsserviços e arquitetura de software. No trabalho, uso Java 17/21, Spring Boot, Spring Security, JWT e PostgreSQL; em projetos como o DocMatch (5 microsserviços com IA, API Gateway, Redis e CI no GitHub Actions), apliquei também Kafka, RabbitMQ e IA generativa. Resultados: aumento de 15% nas vendas de um cliente, APIs entregues para 2 clientes como freelancer e cerca de 10 endpoints publicados em produção. Pós-graduado em Arquitetura e Desenvolvimento Java pela FIAP, com foco em Clean Architecture, SOLID e testes automatizados (JUnit 5, Mockito e Testcontainers).</p>
 
   <h2>Experiência profissional</h2>
   <div class="item">
@@ -100,7 +104,7 @@
   <h2>Formação acadêmica</h2>
   <div class="item">
     <div class="meta"><h3>Pós-Graduação em Arquitetura e Desenvolvimento Java, FIAP</h3><span>set. 2025 – jun. 2026</span></div>
-    <p class="stack">Concluída. Arquitetura de software, microsserviços, Spring Boot, Clean Architecture, mensageria e containers, aplicados nos projetos Banking-Service e CleanArchitectureCrudUsuarios.</p>
+    <p class="stack">Concluída. Arquitetura de software, microsserviços, Spring Boot, Clean Architecture, mensageria e contêineres, aplicados nos projetos Banking-Service e CleanArchitectureCrudUsuarios.</p>
   </div>
   <div class="item">
     <div class="meta"><h3>Bacharelado em Ciência da Computação, Centro Universitário FAM</h3><span>fev. 2021 – dez. 2024</span></div>
@@ -121,6 +125,17 @@
   </ul>
 
   <h2>Projetos</h2>
+  <div class="item">
+    <h3>DocMatch: recomendação de hospitais e médicos com IA</h3>
+    <p class="stack">Java 21, Spring Boot 3.5, LangChain4j, Spring Cloud Gateway, PostgreSQL, Flyway, Redis, Resilience4j, Docker, GitHub Actions</p>
+    <ul class="b">
+      <li>Plataforma com 5 microsserviços que recebe pedidos em linguagem natural ("quero um cardiologista perto de mim") e recomenda hospitais e médicos próximos pela Google Places API.</li>
+      <li>A IA (LangChain4j) só extrai a intenção; o backend calcula distância (Haversine), filtros e um ranking determinístico com pesos configuráveis, deixando o resultado previsível e auditável.</li>
+      <li>Governança clínica no código: sinais de emergência param o fluxo antes do LLM e orientam a ligar para o SAMU (192).</li>
+      <li>API Gateway com JWT, rate limiting e CORS; circuit breaker, retry e cache em Redis; se o LLM falhar, um extrator por regras assume e o sistema continua respondendo.</li>
+      <li>38 classes de teste (incluindo Testcontainers) e CI no GitHub Actions com build das imagens Docker, entregue em 10 sprints.</li>
+    </ul>
+  </div>
   <div class="item">
     <h3>Banking-Service: sistema bancário em microsserviços</h3>
     <p class="stack">Java 21, Quarkus, Apache Kafka, RabbitMQ, PostgreSQL, Micrometer, Docker</p>
@@ -150,14 +165,14 @@
 
   <h2>Competências</h2>
   <ul class="skills">
-    <li><b>Java e frameworks:</b> Java 17/21, Spring Boot, Spring Security, Spring Data JPA, Quarkus, Maven</li>
-    <li><b>APIs e arquitetura:</b> APIs REST, JWT, microsserviços, Clean Architecture, SOLID, padrões de projeto</li>
-    <li><b>Mensageria e observabilidade:</b> Apache Kafka, RabbitMQ, Micrometer</li>
-    <li><b>Banco de dados:</b> SQL, PostgreSQL, MySQL, MongoDB, modelagem relacional</li>
+    <li><b>Java e frameworks:</b> Java 17/21, Spring Boot, Spring Security, Spring Data JPA, Spring Cloud Gateway, Quarkus, Maven</li>
+    <li><b>APIs e arquitetura:</b> APIs REST, JWT, microsserviços, API Gateway, Clean Architecture, SOLID, padrões de projeto</li>
+    <li><b>Mensageria e resiliência:</b> Apache Kafka, RabbitMQ, Redis, Resilience4j (circuit breaker e retry), Micrometer, Prometheus</li>
+    <li><b>Banco de dados:</b> SQL, PostgreSQL, Flyway, MySQL, MongoDB, modelagem relacional</li>
     <li><b>Dados e análise:</b> Python, Power BI</li>
-    <li><b>Testes:</b> JUnit 5, Mockito, testes unitários</li>
+    <li><b>Testes:</b> JUnit 5, Mockito, Testcontainers, testes unitários e de integração</li>
     <li><b>IA aplicada:</b> LangChain4j, Google Gemini API, Function Calling, Claude, Cursor</li>
-    <li><b>Ferramentas:</b> Git, GitHub, Docker, AWS, Azure, Angular</li>
+    <li><b>Ferramentas:</b> Git, GitHub, GitHub Actions (CI), Docker, Docker Compose, AWS, Azure, Angular</li>
   </ul>
 
   <h2>Idiomas</h2>

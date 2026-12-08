@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vinicius de Santana Rodrigues</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0C2B48">
 <meta name="description" content="Portfólio de Vinicius de Santana Rodrigues, desenvolvedor backend Java com foco em microsserviços e IA generativa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,7 +69,7 @@
   .bar nav { display: flex; gap: 22px; font-size: .9375rem; }
   .bar nav a { text-decoration: none; opacity: .78; }
   .bar nav a:hover { opacity: 1; }
-  .menu-btn { display: none; align-items: center; gap: 8px; border: 1.5px solid currentColor; background: transparent; color: inherit; border-radius: 999px; padding: 8px 14px; font: 600 .875rem/1 var(--body); cursor: pointer; }
+  .menu-btn { display: none; align-items: center; gap: 8px; border: 1.5px solid currentColor; background: transparent; color: inherit; border-radius: 8px; padding: 8px 14px; font: 600 .875rem/1 var(--body); cursor: pointer; }
   .menu-btn i, .menu-btn i::before, .menu-btn i::after { display: block; width: 14px; height: 2px; background: currentColor; border-radius: 2px; position: relative; content: ""; }
   .menu-btn i::before { position: absolute; top: -5px; }
   .menu-btn i::after { position: absolute; top: 5px; }
@@ -127,7 +131,6 @@
 
   .hero-copy { position: relative; z-index: 2; max-width: min(880px, 54%); pointer-events: none; }
   .hero-copy a, .hero-copy button { pointer-events: auto; }
-  .annotations { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 18px; padding: 0; list-style: none; font: 500 .9375rem/1.2 var(--mono); color: var(--orange); }
   .hero h1 {
     margin: 0;
     font: 800 clamp(2.4rem, min(8vw, 13vh), 8rem)/0.9 var(--display);
@@ -140,7 +143,7 @@
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
-    padding: 14px 22px; border-radius: 999px;
+    padding: 14px 22px; border-radius: 8px;
     font: 600 1rem/1 var(--body); text-decoration: none;
     border: 1.5px solid currentColor; background: transparent; color: inherit; cursor: pointer;
     transition: background .2s, color .2s, border-color .2s;
@@ -181,7 +184,6 @@
   /* Short landscape screens (phones turned sideways) */
   @media (orientation: landscape) and (max-height: 560px) {
     .hero { min-height: 0; padding-top: 76px; padding-bottom: 32px; }
-    .annotations { display: none; }
     .who { margin: 16px 0 18px; }
     .who .avatar { width: 48px; height: 48px; }
     .who p { font-size: 1rem; }
@@ -267,23 +269,19 @@
   .ai-groups { display: grid; gap: 56px; }
   .ai-group h3 { margin: 0 0 6px; font: 600 1.375rem/1.2 var(--display); }
   .ai-group > p { margin: 0 0 22px; color: var(--on-deep-soft); max-width: 62ch; }
-  .tools { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tool {
-    background: var(--deep-2); border: 1px solid var(--line-dark); border-radius: 12px;
-    padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0;
-  }
-  .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .tools { display: grid; gap: 40px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tool { border-top: 2px solid var(--orange); padding-top: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .tool-head { display: flex; align-items: baseline; gap: 12px; }
   .tool h4 { margin: 0; font: 800 1.75rem/1 var(--display); letter-spacing: -0.02em; }
-  .tool .where { font: 500 .75rem/1 var(--mono); color: var(--orange); border: 1px solid rgba(248,152,32,.45); border-radius: 999px; padding: 5px 9px; white-space: nowrap; }
+  .tool .where { font-size: .9375rem; color: var(--on-deep-soft); }
   .tool p { margin: 0; color: var(--on-deep-soft); }
   .tool ul { margin: 4px 0 0; padding-left: 18px; color: var(--on-deep); }
   .tool li { margin-bottom: 4px; }
-  @media (max-width: 960px) { .tools { grid-template-columns: 1fr; } }
+  @media (max-width: 960px) { .tools { grid-template-columns: 1fr; gap: 32px; } }
 
   .inside {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center;
-    border: 1px solid var(--orange); border-radius: 14px; padding: clamp(22px, 3vw, 36px);
-    background: linear-gradient(135deg, rgba(248,152,32,.12), rgba(248,152,32,0) 60%);
+    border-left: 3px solid var(--orange); padding: 4px 0 4px clamp(18px, 3vw, 32px);
   }
   .inside h4 { margin: 0 0 8px; font: 800 clamp(1.5rem, 3vw, 2rem)/1.1 var(--display); }
   .inside p { margin: 0; color: var(--on-deep-soft); }
@@ -303,7 +301,7 @@
   }
   .flow-steps b { display: block; font: 600 1.0625rem/1.3 var(--display); margin-bottom: 6px; }
   .flow-steps span { display: block; font-size: .9375rem; color: var(--on-deep-soft); }
-  .flow-steps em { display: block; margin-top: 10px; font: 500 .75rem/1.4 var(--mono); font-style: normal; color: var(--orange); }
+  .flow-steps em { display: block; margin-top: 10px; font: 500 .875rem/1.4 var(--body); font-style: normal; color: var(--orange); }
   @media (max-width: 960px) {
     .flow-steps { grid-template-columns: 1fr; gap: 26px; }
     .flow-steps li { border-top: 0; border-left: 2px solid var(--line-dark); padding: 0 0 0 30px; }
@@ -353,7 +351,7 @@
   .demo-log { list-style: none; margin: 0; padding: 16px; display: grid; gap: 10px; min-height: 330px; align-content: start; }
   .demo-log li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; font-size: .875rem; transition: opacity .35s, transform .35s; }
   .demo-log li.wait { opacity: 0; transform: translateY(6px); }
-  .demo-log .who-tag { font: 600 .6875rem/1.6 var(--mono); color: var(--on-deep-soft); padding-top: 2px; }
+  .demo-log .who-tag { font: 600 .8125rem/1.5 var(--body); color: var(--on-deep-soft); padding-top: 2px; }
   .demo-log .msg { background: var(--deep-2); border-radius: 8px; padding: 9px 12px; min-width: 0; overflow-wrap: anywhere; }
   .demo-log .msg.code { font: 400 .8125rem/1.5 var(--mono); background: transparent; border: 1px dashed var(--line-dark); white-space: pre-wrap; }
   .demo-log li.fn .who-tag { color: var(--orange); }
@@ -364,9 +362,23 @@
     .demo-top { flex-direction: column; align-items: flex-start; gap: 2px; }
   }
   .demo-note { margin: 0; padding: 0 16px 14px; font-size: .75rem; color: var(--on-deep-soft); }
+  .feature + .feature { margin-top: 0; }
+  .feature .repo { margin-top: 22px; }
+  .feature .facts-row { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; padding: 0; list-style: none; font-size: .9375rem; color: var(--on-deep-soft); }
+  .feature .facts-row b { color: var(--on-deep); font: 600 1.125rem/1 var(--display); margin-right: 4px; }
+  .rank { width: 100%; border-collapse: collapse; font-size: .8125rem; }
+  .rank th { text-align: right; font-weight: 500; color: var(--on-deep-soft); padding: 0 0 6px 8px; }
+  .rank th:first-child, .rank td:first-child { text-align: left; padding-left: 0; }
+  .rank td { text-align: right; padding: 7px 0 7px 8px; border-top: 1px solid var(--line-dark); font-variant-numeric: tabular-nums; }
+  .rank td.score { color: var(--orange); font-weight: 600; }
+  .rank tr:first-child td:first-child::before { content: "1º "; color: var(--orange); font-weight: 600; }
+  .formula { margin: 8px 0 0; font: 400 .75rem/1.5 var(--mono); color: var(--on-deep-soft); }
+  .demo-log li.stop .msg { background: #FDE8E4; color: #7A1A0C; font-weight: 500; }
+  .demo-log li.stop .who-tag { color: #F3A091; }
+  @media (max-width: 560px) { .rank .opt { display: none; } }
 
-  .projects { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .proj { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; min-width: 0; }
+  .projects { display: grid; gap: 32px 48px; margin-top: 56px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proj { border-top: 2px solid var(--ink); padding-top: 22px; display: flex; flex-direction: column; min-width: 0; }
   .proj h3 { margin: 0 0 4px; font: 600 1.5rem/1.2 var(--display); overflow-wrap: anywhere; }
   .proj .kind { margin: 0 0 14px; color: var(--ink-soft); }
   .proj p { margin: 0 0 14px; }
@@ -399,17 +411,25 @@
   .tree-wrap { background: var(--deep-3); color: var(--on-deep); border-radius: 14px; overflow: hidden; }
   .tree-top { padding: 12px 18px; border-bottom: 1px solid var(--line-dark); font: 500 .8125rem/1.4 var(--mono); color: var(--on-deep-soft); overflow-x: auto; white-space: nowrap; }
   .tree-top b { color: var(--orange); font-weight: 600; }
-  .trees { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 32px; padding: 22px 18px 26px; }
-  .tree { margin: 0; font: 400 .875rem/1.75 var(--mono); white-space: pre; overflow-x: auto; }
-  .tree .g { color: var(--orange); font-weight: 600; }
-  .tree .p { color: #3D6080; }
-  .tree.ai .g { color: var(--orange); }
+  .deps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 56px; padding: 28px clamp(18px, 3vw, 36px) 8px; }
+  .dep h3 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; font: 600 1.25rem/1.2 var(--display); color: var(--orange); }
+  .dep ul { list-style: none; margin: 0; padding: 0; }
+  .dep li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 4px 12px; padding: 7px 0; border-bottom: 1px solid rgba(36, 72, 107, .55); }
+  .dep li:last-child { border-bottom: 0; }
+  .dep .br { font: 400 .875rem/1 var(--mono); color: #3D6080; white-space: pre; }
+  .dep .name { font-weight: 500; }
+  .dep .use { font-size: .875rem; color: var(--on-deep-soft); text-align: right; }
+  .tree-foot { margin: 0; padding: 14px clamp(18px, 3vw, 36px) 20px; font: 500 .8125rem/1.4 var(--mono); color: #7FB77E; }
+  @media (max-width: 900px) { .deps { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) {
+    .dep li { grid-template-columns: auto minmax(0, 1fr); }
+    .dep .use { grid-column: 2; text-align: left; }
+  }
 
   /* ---------- contact ---------- */
   .contact h2 { margin: 0 0 22px; font: 800 clamp(2.5rem, 7.5vw, 6rem)/.95 var(--display); letter-spacing: -0.04em; max-width: 13ch; }
   .contact .intro { display: flex; align-items: center; gap: 18px; margin: 0 0 36px; max-width: 640px; }
   .contact .intro p { margin: 0; color: var(--on-deep-soft); }
-  .contact .avatar { width: 76px; height: 76px; }
   .contact-list { list-style: none; padding: 0; margin: 48px 0 0; max-width: 760px; }
   .contact-list li { display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; flex-wrap: wrap; padding: 14px 0; border-bottom: 1px solid var(--line-dark); }
   .contact-list li > span:first-child { color: var(--on-deep-soft); }
@@ -450,9 +470,6 @@
   <div class="labels" id="labels" aria-hidden="true"></div>
 
   <div class="hero-copy">
-    <ul class="annotations" aria-label="Áreas">
-      <li>@Backend</li><li>@Java21</li><li>@Microsservicos</li><li>@IAGenerativa</li>
-    </ul>
     <h1>Vinicius de Santana Rodrigues</h1>
     <div class="who">
       <span class="avatar" data-photo>VR</span>
@@ -483,14 +500,13 @@
       <span class="avatar big" data-photo>VR</span>
       <div>
         <h2>Sobre mim</h2>
-        <p>Vinicius de Santana Rodrigues, desenvolvedor backend Java</p>
       </div>
     </div>
     <div class="about">
       <div class="about-text">
         <p class="lead">Bacharel em Ciência da Computação e pós-graduado em Arquitetura e Desenvolvimento Java pela FIAP. Em fevereiro de 2027 começo Engenharia de Software na FIAP.</p>
         <p>Trabalho com Java, Spring Boot, APIs REST, microsserviços, Spring Security com JWT, Docker e testes automatizados. Meu interesse agora é Inteligência Artificial aplicada ao negócio: IA que resolve um problema real, ligada aos dados e às regras do sistema.</p>
-        <p>Quero atuar em projetos reais e entregar resultado de negócio.</p>
+        <p>Quero atuar em projetos reais e gerar resultados para o negócio.</p>
         <ul class="facts">
           <li><span>Base</span><span>São Paulo, SP</span></li>
           <li><span>Busco</span><span>Estágio em desenvolvimento e IA</span></li>
@@ -537,7 +553,7 @@
   <section class="sec wrap on-deep" id="ia">
     <div class="sec-head">
       <h2>IA no meu jeito de trabalhar</h2>
-      <p>Uso IA em duas frentes: como ferramenta para construir software com mais qualidade e velocidade, e como parte do produto, ligada aos dados e às regras de negócio. Em todas, quem revisa e decide sou eu.</p>
+      <p>Uso IA em duas frentes: como ferramenta para construir software com mais qualidade e velocidade, e como parte do produto, ligada aos dados e às regras de negócio. Nas duas, quem revisa e decide sou eu.</p>
     </div>
 
     <div class="ai-groups">
@@ -546,7 +562,7 @@
         <p>Cada uma entra num momento diferente do trabalho.</p>
         <div class="tools">
           <article class="tool">
-            <div class="tool-head"><h4>Claude</h4><span class="where">conversa</span></div>
+            <div class="tool-head"><h4>Claude</h4><span class="where">no chat</span></div>
             <p>Para pensar junto antes e depois do código.</p>
             <ul>
               <li>Discutir a arquitetura e as alternativas</li>
@@ -555,7 +571,7 @@
             </ul>
           </article>
           <article class="tool">
-            <div class="tool-head"><h4>Cursor</h4><span class="where">editor</span></div>
+            <div class="tool-head"><h4>Cursor</h4><span class="where">no editor</span></div>
             <p>Dentro do editor, com o contexto do projeto aberto.</p>
             <ul>
               <li>Autocompletar e editar trechos de código</li>
@@ -564,7 +580,7 @@
             </ul>
           </article>
           <article class="tool">
-            <div class="tool-head"><h4>Antigravity</h4><span class="where">agentes</span></div>
+            <div class="tool-head"><h4>Antigravity</h4><span class="where">com agentes</span></div>
             <p>IDE do Google com agentes para tarefas de várias etapas.</p>
             <ul>
               <li>Delegar tarefas maiores a um agente</li>
@@ -592,11 +608,11 @@
         <h3>Como uma entrega acontece</h3>
         <p>O caminho de um requisito até o código em produção, e onde a IA ajuda em cada etapa.</p>
         <ol class="flow-steps">
-          <li><b>Entender</b><span>Levanto o requisito direto com o cliente.</span><em>Claude organiza as notas</em></li>
+          <li><b>Entender</b><span>Levanto os requisitos diretamente com o cliente.</span><em>Claude organiza as notas</em></li>
           <li><b>Desenhar</b><span>Defino a API, os dados e a arquitetura.</span><em>Claude discute alternativas</em></li>
           <li><b>Implementar</b><span>Java, Spring Boot e Docker.</span><em>Cursor e Antigravity</em></li>
           <li><b>Testar e revisar</b><span>JUnit 5, Mockito e revisão de código.</span><em>Claude sugere casos de teste</em></li>
-          <li><b>Entregar</b><span>Git, containers e documentação.</span><em>Claude ajuda a documentar</em></li>
+          <li><b>Entregar</b><span>Git, contêineres e documentação.</span><em>Claude ajuda a documentar</em></li>
         </ol>
       </div>
     </div>
@@ -608,7 +624,7 @@
       <li class="now">
         <div class="when"><b>jan/2025 até hoje</b>Autônomo</div>
         <div class="role">
-          <h3>Desenvolvedor Backend Java (Freelancer)</h3>
+          <h3>Desenvolvedor backend Java (freelancer)</h3>
           <p class="org">Projetos para clientes</p>
           <ul>
             <li>Entreguei APIs REST em Java 17/21 com Spring Boot para 2 clientes, sendo o único responsável do levantamento de requisitos à publicação.</li>
@@ -623,7 +639,7 @@
       <li>
         <div class="when"><b>fev/2024 a dez/2024</b>CLT</div>
         <div class="role">
-          <h3>Desenvolvedor Backend Java</h3>
+          <h3>Desenvolvedor backend Java</h3>
           <p class="org">ICTI Solucion</p>
           <ul>
             <li>Desenvolvi cerca de 10 endpoints REST com Java, Spring Boot e Spring Data JPA, aprovados no fluxo de revisão de código da equipe e publicados em produção.</li>
@@ -640,8 +656,36 @@
   <section class="sec wrap on-paper" id="projetos">
     <div class="sec-head">
       <h2>Projetos</h2>
-      <p>Do assistente com IA generativa a um sistema bancário orientado a eventos.</p>
+      <p>De uma plataforma de recomendação de saúde com IA a um sistema bancário orientado a eventos.</p>
     </div>
+
+    <article class="feature" id="docmatch">
+      <div>
+        <h3>DocMatch</h3>
+        <p class="kind">Smart Health Recommendation: hospitais e médicos por linguagem natural</p>
+        <ul class="pts">
+          <li>O usuário escreve "quero um cardiologista perto de mim". A IA (LangChain4j) só extrai a intenção; distância, filtros e ordenação são calculados pelo backend.</li>
+          <li>Ranking determinístico com pesos configuráveis: distância 40%, avaliação 30%, relevância 20% e especialidade 10%, com distância por Haversine.</li>
+          <li>Governança clínica no código: sinais de emergência param o fluxo antes do LLM e orientam a ligar para o SAMU (192). O sistema não sugere especialidade a partir de sintomas.</li>
+          <li>Cinco microsserviços atrás de um API Gateway com JWT, rate limiting e CORS; integração com a Google Places API protegida por circuit breaker, retry e cache em Redis.</li>
+          <li>Se o LLM estiver fora do ar ou sem chave, um extrator por regras assume e o sistema continua respondendo.</li>
+        </ul>
+        <ul class="facts-row" aria-label="Números do projeto">
+          <li><b>5</b>microsserviços</li>
+          <li><b>38</b>classes de teste</li>
+          <li><b>10</b>sprints do MVP</li>
+        </ul>
+        <ul class="chips"><li>Java 21</li><li>Spring Boot 3.5</li><li>LangChain4j</li><li>Spring Cloud Gateway</li><li>PostgreSQL</li><li>Flyway</li><li>Redis</li><li>Resilience4j</li><li>Docker</li><li>GitHub Actions</li></ul>
+        <p class="repo"><a class="btn line" href="https://github.com/viniciusprogr/DocMatch/tree/develop" target="_blank" rel="noopener">Ver código no GitHub</a></p>
+      </div>
+
+      <div class="demo" aria-labelledby="dm-title">
+        <div class="demo-top"><b id="dm-title">O que acontece com cada pedido</b><span>escolha um pedido</span></div>
+        <div class="demo-qs" id="dm-qs" role="group" aria-label="Pedidos de exemplo"></div>
+        <ol class="demo-log" id="dm-log" aria-live="polite"></ol>
+        <p class="demo-note">Simulação com estabelecimentos fictícios, como o modo <code>MAPS_PROVIDER=mock</code> do projeto.</p>
+      </div>
+    </article>
 
     <article class="feature">
       <div>
@@ -650,7 +694,7 @@
         <ul class="pts">
           <li>Integrei o LLM Google Gemini a uma aplicação Spring Boot com LangChain4j.</li>
           <li>Function Calling: a IA chama métodos Java e consulta dados reais do MySQL, respondendo com informações do sistema em vez de texto genérico.</li>
-          <li>Persistência em MySQL e execução em containers Docker.</li>
+          <li>Persistência em MySQL e execução em contêineres Docker.</li>
         </ul>
         <ul class="chips"><li>Java</li><li>Spring Boot</li><li>LangChain4j</li><li>Gemini API</li><li>MySQL</li><li>Docker</li></ul>
       </div>
@@ -691,7 +735,7 @@
     <div class="sec-head"><h2>Formação</h2></div>
     <ul class="edu">
       <li class="next"><b>Bacharelado em Engenharia de Software</b><span class="school">FIAP · previsão de início em fevereiro de 2027</span><span class="date">fev/2027 a dez/2030</span></li>
-      <li><b>Pós-graduação em Arquitetura e Desenvolvimento Java</b><span class="school">FIAP · arquitetura de software, microsserviços, Spring Boot, Clean Architecture, mensageria e containers</span><span class="date">set/2025 a jun/2026</span></li>
+      <li><b>Pós-graduação em Arquitetura e Desenvolvimento Java</b><span class="school">FIAP · arquitetura de software, microsserviços, Spring Boot, Clean Architecture, mensageria e contêineres</span><span class="date">set/2025 a jun/2026</span></li>
       <li><b>Bacharelado em Ciência da Computação</b><span class="school">Centro Universitário FAM · algoritmos, estruturas de dados, banco de dados, engenharia de software e orientação a objetos</span><span class="date">fev/2021 a dez/2024</span></li>
     </ul>
     <h3 class="courses-title">Cursos complementares (DIO)</h3>
@@ -707,46 +751,70 @@
   <section class="sec wrap on-paper" id="habilidades">
     <div class="sec-head">
       <h2>Habilidades</h2>
-      <p>Organizadas do jeito que o Maven mostra as dependências de um projeto.</p>
+      <p>Organizadas do jeito que o Maven mostra as dependências de um projeto, com onde usei cada uma.</p>
     </div>
     <div class="tree-wrap">
       <div class="tree-top"><b>$</b> mvn dependency:tree<br>[INFO] br.dev.vinicius:portfolio:jar:2026</div>
-      <div class="trees">
-<pre class="tree ai"><span class="p">+-</span> <span class="g">inteligencia-artificial</span>
-<span class="p">|  +-</span> IA generativa e LLMs
-<span class="p">|  +-</span> LangChain4j
-<span class="p">|  +-</span> Google Gemini API
-<span class="p">|  +-</span> Function Calling
-<span class="p">|  +-</span> Engenharia de prompt
-<span class="p">|  \-</span> Claude, Cursor, Antigravity</pre>
-<pre class="tree"><span class="p">+-</span> <span class="g">linguagens-e-frameworks</span>
-<span class="p">|  +-</span> Java 17 e 21
-<span class="p">|  +-</span> Spring Boot, Spring Data JPA
-<span class="p">|  +-</span> Spring Security + JWT
-<span class="p">|  +-</span> Quarkus
-<span class="p">|  +-</span> SQL, TypeScript
-<span class="p">|  \-</span> Angular</pre>
-<pre class="tree"><span class="p">+-</span> <span class="g">dados-e-arquitetura</span>
-<span class="p">|  +-</span> PostgreSQL, MySQL, MongoDB
-<span class="p">|  +-</span> Python, Power BI
-<span class="p">|  +-</span> APIs REST
-<span class="p">|  +-</span> Microsserviços
-<span class="p">|  +-</span> Kafka, RabbitMQ
-<span class="p">|  \-</span> Clean Architecture, SOLID</pre>
-<pre class="tree"><span class="p">\-</span> <span class="g">ferramentas</span>
-<span class="p">   +-</span> Docker
-<span class="p">   +-</span> Git e GitHub
-<span class="p">   +-</span> Maven
-<span class="p">   +-</span> JUnit 5, Mockito
-<span class="p">   \-</span> AWS, Azure</pre>
+      <div class="deps">
+        <section class="dep">
+          <h3><span class="br" aria-hidden="true">+-</span>Inteligência artificial</h3>
+          <ul>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">IA generativa e LLMs</span><span class="use">DocMatch, FoodAI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">LangChain4j</span><span class="use">DocMatch, FoodAI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Google Gemini API</span><span class="use">FoodAI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Google Places API</span><span class="use">DocMatch</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Function Calling</span><span class="use">FoodAI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Engenharia de prompt</span></li>
+            <li><span class="br" aria-hidden="true">|  \-</span><span class="name">Claude, Cursor e Antigravity</span><span class="use">freelancer, dia a dia</span></li>
+          </ul>
+        </section>
+        <section class="dep">
+          <h3><span class="br" aria-hidden="true">+-</span>Linguagens e frameworks</h3>
+          <ul>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Java 17 e 21</span><span class="use">todos os projetos</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Spring Boot</span><span class="use">DocMatch, FoodAI, ICTI, freelancer</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Spring Data JPA</span><span class="use">ICTI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Spring Security com JWT</span><span class="use">DocMatch, ICTI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Quarkus</span><span class="use">Banking-Service</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">SQL</span><span class="use">ICTI</span></li>
+            <li><span class="br" aria-hidden="true">|  \-</span><span class="name">Angular e TypeScript</span><span class="use">freelancer</span></li>
+          </ul>
+        </section>
+        <section class="dep">
+          <h3><span class="br" aria-hidden="true">+-</span>Dados e arquitetura</h3>
+          <ul>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">PostgreSQL e Flyway</span><span class="use">DocMatch, ICTI, Banking-Service</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">MySQL</span><span class="use">FoodAI</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Python e Power BI</span><span class="use">cursos de dados</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">MongoDB</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">APIs REST</span><span class="use">DocMatch, ICTI, freelancer</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Microsserviços e API Gateway</span><span class="use">DocMatch, Banking-Service</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Kafka e RabbitMQ</span><span class="use">Banking-Service</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Redis</span><span class="use">DocMatch</span></li>
+            <li><span class="br" aria-hidden="true">|  +-</span><span class="name">Resilience4j: circuit breaker e retry</span><span class="use">DocMatch</span></li>
+            <li><span class="br" aria-hidden="true">|  \-</span><span class="name">Clean Architecture e SOLID</span><span class="use">CleanArchitectureCrudUsuarios</span></li>
+          </ul>
+        </section>
+        <section class="dep">
+          <h3><span class="br" aria-hidden="true">\-</span>Ferramentas e nuvem</h3>
+          <ul>
+            <li><span class="br" aria-hidden="true">   +-</span><span class="name">Docker e Docker Compose</span><span class="use">DocMatch, FoodAI, Banking-Service</span></li>
+            <li><span class="br" aria-hidden="true">   +-</span><span class="name">Git, GitHub e GitFlow</span><span class="use">DocMatch, freelancer</span></li>
+            <li><span class="br" aria-hidden="true">   +-</span><span class="name">GitHub Actions (CI)</span><span class="use">DocMatch</span></li>
+            <li><span class="br" aria-hidden="true">   +-</span><span class="name">Maven</span><span class="use">DocMatch</span></li>
+            <li><span class="br" aria-hidden="true">   +-</span><span class="name">JUnit 5, Mockito e Testcontainers</span><span class="use">DocMatch, CleanArchitectureCrudUsuarios</span></li>
+            <li><span class="br" aria-hidden="true">   +-</span><span class="name">Micrometer e Prometheus</span><span class="use">DocMatch, Banking-Service</span></li>
+            <li><span class="br" aria-hidden="true">   \-</span><span class="name">AWS e Azure</span></li>
+          </ul>
+        </section>
       </div>
+      <p class="tree-foot">[INFO] BUILD SUCCESS</p>
     </div>
   </section>
 
   <section class="sec wrap on-deep contact" id="contato">
     <h2>Vamos conversar sobre a sua vaga.</h2>
     <div class="intro">
-      <span class="avatar" data-photo>VR</span>
       <p>Estou disponível para estágio em desenvolvimento de software e IA. O jeito mais rápido de falar comigo é pelo LinkedIn ou por e-mail.</p>
     </div>
     <div class="actions">
@@ -817,6 +885,90 @@
   btn.addEventListener('keydown', e => { if (e.key === 'Tab' && !e.shiftKey && !btn.disabled) { e.preventDefault(); accept(); } });
 })();
 
+/* ---------- DocMatch demo: intent, governance and deterministic ranking ---------- */
+(function () {
+  const W = { d: .40, r: .30, rel: .20, e: .10 };
+  const places = [
+    { n: 'Hospital Vila Aurora', km: '0,8 km', d: .92, r: .84, rel: .70, e: 1 },
+    { n: 'Hospital Santa Clara', km: '1,6 km', d: .80, r: .72, rel: .88, e: .5 },
+    { n: 'Clínica Cardio Paulista', km: '3,1 km', d: .61, r: .96, rel: .55, e: 1 }
+  ];
+  const score = p => p.d * W.d + p.r * W.r + p.rel * W.rel + p.e * W.e;
+  const fmt = v => v.toFixed(2).replace('.', ',');
+  const scenarios = [
+    { q: 'Quero um cardiologista perto de mim', kind: 'rank',
+      intent: '{ "tipo": "DOCTOR", "especialidade": "cardiologia", "raioKm": 5 }',
+      a: 'Hospital Vila Aurora, a 0,8 km, é a melhor opção para cardiologia perto de você.' },
+    { q: 'Estou com dor forte no peito', kind: 'stop',
+      intent: 'Detector de emergência (por regras, antes do LLM): sinal encontrado',
+      a: 'Ligue imediatamente para o SAMU (192) ou procure o pronto-socorro mais próximo. Não aguarde uma recomendação.' },
+    { q: 'Tenho palpitações, o que faço?', kind: 'clarify',
+      intent: '{ "status": "NEEDS_CLARIFICATION" }',
+      a: 'Posso encontrar hospitais ou médicos por especialidade perto de você. Não indico especialidade a partir de sintomas, porque isso seria uma avaliação clínica.' }
+  ];
+  const qs = document.getElementById('dm-qs');
+  const log = document.getElementById('dm-log');
+  if (!qs || !log) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timers = [];
+
+  function row(cls, tag, content, code) {
+    const li = document.createElement('li');
+    li.className = cls;
+    const t = document.createElement('span'); t.className = 'who-tag'; t.textContent = tag;
+    const m = document.createElement('div'); m.className = 'msg' + (code ? ' code' : '');
+    if (typeof content === 'string') m.textContent = content; else m.append(content);
+    li.append(t, m);
+    return li;
+  }
+  function rankTable() {
+    const frag = document.createDocumentFragment();
+    const table = document.createElement('table');
+    table.className = 'rank';
+    table.innerHTML = '<thead><tr><th scope="col">Local</th><th scope="col">Dist.</th><th scope="col" class="opt">Aval.</th><th scope="col" class="opt">Relev.</th><th scope="col" class="opt">Espec.</th><th scope="col">Score</th></tr></thead>';
+    const tb = document.createElement('tbody');
+    [...places].sort((a, b) => score(b) - score(a)).forEach(p => {
+      const tr = document.createElement('tr');
+      [[p.n + ' (' + p.km + ')', ''], [fmt(p.d), ''], [fmt(p.r), 'opt'], [fmt(p.rel), 'opt'], [fmt(p.e), 'opt'], [fmt(score(p)), 'score']]
+        .forEach(([v, c]) => { const td = document.createElement('td'); td.textContent = v; if (c) td.className = c; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+    table.appendChild(tb);
+    const f = document.createElement('p');
+    f.className = 'formula';
+    f.textContent = 'score = dist × 0,40 + aval × 0,30 + relev × 0,20 + espec × 0,10';
+    frag.append(table, f);
+    return frag;
+  }
+  function run(i, animate) {
+    timers.forEach(clearTimeout); timers = [];
+    [...qs.children].forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    const s = scenarios[i];
+    const rows = [row('', 'Usuário', s.q)];
+    if (s.kind === 'rank') {
+      rows.push(row('fn', 'IA extrai', s.intent, true));
+      rows.push(row('', 'Backend ordena', rankTable()));
+      rows.push(row('ans', 'Resposta', s.a));
+    } else if (s.kind === 'stop') {
+      rows.push(row('fn', 'Antes da IA', s.intent));
+      rows.push(row('stop', 'Fluxo parado', s.a));
+    } else {
+      rows.push(row('fn', 'IA extrai', s.intent, true));
+      rows.push(row('ans', 'Resposta', s.a));
+    }
+    log.replaceChildren(...rows);
+    if (!animate || reduce) return;
+    rows.forEach((r, k) => { if (k) { r.classList.add('wait'); timers.push(setTimeout(() => r.classList.remove('wait'), k * 650)); } });
+  }
+  scenarios.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = s.q;
+    b.addEventListener('click', () => run(i, true));
+    qs.appendChild(b);
+  });
+  run(0, false);
+})();
+
 /* ---------- FoodAI function-calling demo ---------- */
 (function () {
   const scenarios = [
@@ -857,10 +1009,10 @@
     [...qs.children].forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
     const s = scenarios[i];
     const rows = [
-      row('', 'USUÁRIO', s.q),
-      row('fn', 'GEMINI CHAMA', s.fn, true),
-      row('', 'JAVA + MYSQL', s.res, true),
-      row('ans', 'RESPOSTA', s.a)
+      row('', 'Usuário', s.q),
+      row('fn', 'Gemini chama', s.fn, true),
+      row('', 'Java + MySQL', s.res, true),
+      row('ans', 'Resposta', s.a)
     ];
     log.replaceChildren(...rows);
     if (!animate || reduce) return;
@@ -916,7 +1068,7 @@ document.querySelectorAll('.copy').forEach(btn => {
   scene.add(world);
 
   const nodes = [
-    { id: 'java', label: 'Java 21', core: true },
+    { id: 'java', label: 'Java', core: true },
     { id: 'spring', label: 'Spring Boot' },
     { id: 'security', label: 'Spring Security + JWT' },
     { id: 'jpa', label: 'Spring Data JPA' },
