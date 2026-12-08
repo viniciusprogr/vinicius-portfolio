@@ -39,6 +39,7 @@
   p { margin:0; }
   .skills { display:grid; gap:8px; margin:0; padding:0; list-style:none; }
   .skills b { font-weight:600; }
+  .item .stack { margin-top:4px; }
   @media print {
     body { background:#fff; }
     .tools { display:none; }
@@ -61,75 +62,106 @@
 <article class="sheet">
   <header>
     <h1>Vinicius de Santana Rodrigues</h1>
-    <p class="role">Desenvolvedor Backend Java, com foco em microsserviços e IA generativa</p>
+    <p class="role">Desenvolvedor Backend Java | Spring Boot, APIs REST, Microsserviços e Arquitetura de Software</p>
     <ul class="contact">
       <li>São Paulo, SP</li>
       <li><a href="tel:+5511986566345">(11) 98656-6345</a></li>
       <li><a href="mailto:vnsrodrigues10@gmail.com">vnsrodrigues10@gmail.com</a></li>
       <li><a href="https://www.linkedin.com/in/vinicius-de-santana-rodrigues-709570207/" target="_blank" rel="noopener">linkedin.com/in/vinicius-de-santana-rodrigues-709570207</a></li>
       <li><a href="https://github.com/viniciusprogr" target="_blank" rel="noopener">github.com/viniciusprogr</a></li>
+      <li><a href="https://viniciussr-portfolio.vercel.app" target="_blank" rel="noopener">viniciussr-portfolio.vercel.app</a></li>
     </ul>
   </header>
 
-  <h2>Resumo</h2>
-  <p>Estudante de Engenharia de Software na FIAP (início em fevereiro/2027), bacharel em Ciência da Computação e pós-graduado em Arquitetura e Desenvolvimento Java pela FIAP. Interesse em aprofundar conhecimentos em Inteligência Artificial aplicada ao negócio. Desenvolvi um assistente virtual com IA generativa (LangChain4j e Google Gemini, com Function Calling) integrado a uma aplicação Java. Uso ferramentas de IA no dia a dia do desenvolvimento de software, como Claude e Cursor, para programar, revisar código, criar testes e documentar com mais produtividade. Experiência com Java, Spring Boot, APIs REST, microsserviços, segurança com Spring Security e JWT, Docker e testes automatizados. Busco atuar em projetos reais e apresentar resultados de negócio.</p>
+  <h2>Resumo profissional</h2>
+  <p>Desenvolvedor Backend Java com quase 3 anos de experiência em APIs REST, microsserviços e arquitetura de software. No trabalho, uso Java 17/21, Spring Boot, Spring Security, JWT e PostgreSQL; em projetos, apliquei Kafka, RabbitMQ e IA generativa. Resultados: aumento de 15% nas vendas de um cliente, APIs entregues para 2 clientes como freelancer e cerca de 10 endpoints publicados em produção. Pós-graduado em Arquitetura e Desenvolvimento Java pela FIAP, com foco em Clean Architecture, SOLID e testes unitários; no projeto CleanArchitectureCrudUsuarios, os testes com JUnit 5 e Mockito atingiram cerca de 80% de cobertura.</p>
+
+  <h2>Experiência profissional</h2>
+  <div class="item">
+    <div class="meta"><h3>Desenvolvedor Backend Java (Freelancer), Autônomo</h3><span>jan. 2025 – atual</span></div>
+    <ul class="b">
+      <li>Entreguei APIs REST em Java 17/21 com Spring Boot para 2 clientes, sendo o único responsável do levantamento de requisitos à publicação.</li>
+      <li>Melhorei a performance dos sites e corrigi erros, contribuindo para um aumento de 15% nas vendas de um cliente.</li>
+      <li>Organizei as APIs em camadas (controller, serviço, domínio e repositório), permitindo adicionar funcionalidades pedidas pelos clientes sem reescrever o código existente.</li>
+      <li>Escrevi testes unitários com JUnit 5 e Mockito nas regras de negócio, reduzindo erros antes da publicação.</li>
+      <li>Integrei o backend a telas em Angular e padronizei os ambientes com Docker e Git; usei IA (Claude, Cursor) para acelerar desenvolvimento e documentação.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="meta"><h3>Desenvolvedor Backend Java, ICTI Solucion</h3><span>fev. 2024 – dez. 2024</span></div>
+    <ul class="b">
+      <li>Desenvolvi cerca de 10 endpoints REST com Java, Spring Boot e Spring Data JPA, aprovados no fluxo de revisão de código da equipe e publicados em produção.</li>
+      <li>Implementei autenticação e autorização com Spring Security e JWT (emissão e validação de token, filtros e controle de acesso por perfil), garantindo que só usuários autorizados acessassem os dados.</li>
+      <li>Modelei o banco relacional em PostgreSQL (tabelas, chaves e relacionamentos) e escrevi as consultas SQL que sustentam os endpoints da aplicação.</li>
+      <li>Desenvolvi e publiquei o site institucional da empresa.</li>
+    </ul>
+  </div>
 
   <h2>Formação acadêmica</h2>
-  <div class="item"><div class="meta"><h3>Bacharelado em Engenharia de Software, FIAP</h3><span>02/2027 a 12/2030 (previsão)</span></div></div>
-  <div class="item"><div class="meta"><h3>Pós-Graduação em Arquitetura e Desenvolvimento Java, FIAP</h3><span>Concluída em 06/2026</span></div></div>
-  <div class="item"><div class="meta"><h3>Bacharelado em Ciência da Computação, Centro Universitário FAM</h3><span>Concluído em 12/2024</span></div></div>
+  <div class="item">
+    <div class="meta"><h3>Pós-Graduação em Arquitetura e Desenvolvimento Java, FIAP</h3><span>set. 2025 – jun. 2026</span></div>
+    <p class="stack">Concluída. Arquitetura de software, microsserviços, Spring Boot, Clean Architecture, mensageria e containers, aplicados nos projetos Banking-Service e CleanArchitectureCrudUsuarios.</p>
+  </div>
+  <div class="item">
+    <div class="meta"><h3>Bacharelado em Ciência da Computação, Centro Universitário FAM</h3><span>fev. 2021 – dez. 2024</span></div>
+    <p class="stack">Concluído. Algoritmos, estruturas de dados, banco de dados, engenharia de software e programação orientada a objetos.</p>
+  </div>
+  <div class="item">
+    <div class="meta"><h3>Bacharelado em Engenharia de Software, FIAP</h3><span>fev. 2027 – dez. 2030</span></div>
+    <p class="stack">Previsão de início em fevereiro de 2027.</p>
+  </div>
 
-  <h2>Projetos de Inteligência Artificial</h2>
+  <h2>Cursos complementares (DIO)</h2>
+  <ul class="skills">
+    <li><b>Bootcamps:</b> Itaú: Java com Inteligência Artificial; Globant: Java e Spring Boot AI Developer; Bradesco: GenAI e Dados; iFood: Potência Tech Angular Developer; TQI: Fullstack Developer</li>
+    <li><b>Java:</b> Fundamentos da sintaxe Java; estruturas de controle; classes e encapsulamento; herança e polimorfismo; interfaces e lambda; desafios de código Java no setor bancário</li>
+    <li><b>IA e engenharia de prompts:</b> Engenharia de Prompts com Claude; técnicas de engenharia de prompt; fundamentos de LLMs; IA moderna (machine learning, IA generativa e agentes); do assistente ao time de agentes de código</li>
+    <li><b>Dados e Python:</b> Introdução à Engenharia de Dados com Python; linguagem Python; bancos de dados relacionais (SQL); Excel 365</li>
+    <li><b>Cloud e versionamento:</b> AWS Well-Architected Framework; proposta de valor da nuvem AWS; Git e GitHub; contribuição em projeto open source no GitHub</li>
+  </ul>
+
+  <h2>Projetos</h2>
+  <div class="item">
+    <h3>Banking-Service: sistema bancário em microsserviços</h3>
+    <p class="stack">Java 21, Quarkus, Apache Kafka, RabbitMQ, PostgreSQL, Micrometer, Docker</p>
+    <ul class="b">
+      <li>Sistema com 2 microsserviços independentes, que podem ser publicados e escalados separadamente.</li>
+      <li>Usei REST Client para chamadas síncronas e Kafka e RabbitMQ para eventos assíncronos, de modo que uma falha em um serviço não derruba o outro.</li>
+      <li>Monitorei os serviços com métricas do Micrometer; o ambiente completo sobe com Docker.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <h3>CleanArchitectureCrudUsuarios: API REST de gestão de usuários</h3>
+    <p class="stack">Java, Spring Boot, JUnit 5, Mockito, PostgreSQL</p>
+    <ul class="b">
+      <li>Isolei casos de uso e entidades do framework, do banco e da camada web por meio de interfaces (inversão de dependência).</li>
+      <li>Apliquei SOLID para que trocar o banco ou o framework não exija mudar as regras de negócio.</li>
+      <li>Atingi cerca de 80% de cobertura de testes unitários com JUnit 5 e Mockito, testando os casos de uso sem depender de banco ou servidor.</li>
+    </ul>
+  </div>
   <div class="item">
     <h3>FoodAI: assistente virtual com IA generativa</h3>
     <p class="stack">Java, Spring Boot, LangChain4j, Google Gemini API, MySQL, Docker</p>
     <ul class="b">
-      <li>Assistente virtual que integra um modelo de linguagem (LLM) Google Gemini a uma aplicação Spring Boot por meio do LangChain4j.</li>
-      <li>Uso de Function Calling para que a IA execute funções da aplicação e consulte dados reais do sistema, conectando a IA às regras de negócio.</li>
-      <li>Persistência em MySQL e execução em containers Docker.</li>
+      <li>Integrei o LLM Google Gemini a uma aplicação Spring Boot com LangChain4j.</li>
+      <li>Usei Function Calling para a IA chamar métodos Java e consultar dados reais do MySQL, respondendo com informações do sistema em vez de texto genérico.</li>
     </ul>
   </div>
 
-  <h2>Experiência profissional</h2>
-  <div class="item">
-    <div class="meta"><h3>Desenvolvedor Backend Java (Freelancer), Autônomo</h3><span>01/2025 até hoje</span></div>
-    <ul class="b">
-      <li>Desenvolvimento e manutenção de APIs REST em Java 17/21 com Spring Boot para clientes.</li>
-      <li>Levantamento de requisitos diretamente com clientes, traduzindo necessidades de negócio em soluções técnicas.</li>
-      <li>Uso de assistentes de IA (Claude e Cursor) para acelerar o desenvolvimento, a revisão de código e a criação de testes.</li>
-      <li>Criação de páginas responsivas em Angular integradas a serviços de backend; versionamento com Git e containers com Docker.</li>
-    </ul>
-  </div>
-  <div class="item">
-    <div class="meta"><h3>Desenvolvedor Backend Java, ICTI Solucion</h3><span>02/2024 a 12/2024</span></div>
-    <ul class="b">
-      <li>Desenvolvimento de endpoints REST com Java, Spring Boot e Spring Data JPA.</li>
-      <li>Implementação de autenticação e autorização com Spring Security e JWT, protegendo as requisições da aplicação.</li>
-      <li>Modelagem do banco de dados relacional e consultas SQL em PostgreSQL; desenvolvimento do site institucional da empresa.</li>
-    </ul>
-  </div>
-
-  <h2>Outros projetos</h2>
-  <div class="item">
-    <h3>Banking-Service: sistema bancário em microsserviços</h3>
-    <p class="stack">Java 21, Quarkus, Kafka, RabbitMQ, PostgreSQL, Docker</p>
-    <ul class="b"><li>Microsserviços com comunicação síncrona (REST Client) e assíncrona (Apache Kafka, RabbitMQ), métricas com Micrometer e containerização com Docker.</li></ul>
-  </div>
-  <div class="item">
-    <h3>CleanArchitectureCrudUsuarios: API REST de gestão de usuários</h3>
-    <p class="stack">Java, Spring Boot, JUnit 5, PostgreSQL</p>
-    <ul class="b"><li>API REST com Clean Architecture e princípios SOLID, com testes unitários em JUnit 5 e Mockito.</li></ul>
-  </div>
-
-  <h2>Habilidades técnicas</h2>
+  <h2>Competências</h2>
   <ul class="skills">
-    <li><b>Inteligência Artificial:</b> IA generativa, LLMs, LangChain4j, Google Gemini API, Function Calling, engenharia de prompt</li>
-    <li><b>Ferramentas de IA para desenvolvimento:</b> Claude, Cursor</li>
-    <li><b>Linguagens e frameworks:</b> Java (17, 21), SQL, TypeScript, Spring Boot, Spring Security, Spring Data JPA, Quarkus, Angular</li>
-    <li><b>Segurança:</b> autenticação e autorização com Spring Security e JWT</li>
-    <li><b>Dados e arquitetura:</b> PostgreSQL, MySQL, MongoDB, APIs REST, microsserviços, Kafka, RabbitMQ, Clean Architecture, SOLID</li>
-    <li><b>Ferramentas:</b> Docker, Git, GitHub, Maven, JUnit 5, Mockito, AWS, Azure</li>
+    <li><b>Java e frameworks:</b> Java 17/21, Spring Boot, Spring Security, Spring Data JPA, Quarkus, Maven</li>
+    <li><b>APIs e arquitetura:</b> APIs REST, JWT, microsserviços, Clean Architecture, SOLID, padrões de projeto</li>
+    <li><b>Mensageria e observabilidade:</b> Apache Kafka, RabbitMQ, Micrometer</li>
+    <li><b>Banco de dados:</b> SQL, PostgreSQL, MySQL, MongoDB, modelagem relacional</li>
+    <li><b>Dados e análise:</b> Python, Power BI</li>
+    <li><b>Testes:</b> JUnit 5, Mockito, testes unitários</li>
+    <li><b>IA aplicada:</b> LangChain4j, Google Gemini API, Function Calling, Claude, Cursor</li>
+    <li><b>Ferramentas:</b> Git, GitHub, Docker, AWS, Azure, Angular</li>
   </ul>
+
+  <h2>Idiomas</h2>
+  <p><b>Português:</b> nativo. <b>Inglês:</b> básico, com leitura de documentação técnica.</p>
 </article>
 </body>
 </html>

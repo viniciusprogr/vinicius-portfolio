@@ -387,6 +387,13 @@
   .edu .date { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: .9375rem; color: var(--ink-soft); text-align: right; }
   .edu li.next .date { color: var(--ember); font-weight: 600; }
   @media (max-width: 600px) { .edu li { grid-template-columns: 1fr; } .edu .date { grid-row: auto; grid-column: 1; text-align: left; } }
+  .courses-title { margin: 48px 0 16px; font: 600 1.25rem/1.3 var(--display); }
+  .courses { margin: 0; display: grid; gap: 0; }
+  .courses > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .courses > div:first-child { border-top: 1px solid var(--line); }
+  .courses dt { font-weight: 600; }
+  .courses dd { margin: 0; color: var(--ink-soft); }
+  @media (max-width: 600px) { .courses > div { grid-template-columns: 1fr; } }
 
   /* ---------- skills as dependency tree ---------- */
   .tree-wrap { background: var(--deep-3); color: var(--on-deep); border-radius: 14px; overflow: hidden; }
@@ -604,10 +611,11 @@
           <h3>Desenvolvedor Backend Java (Freelancer)</h3>
           <p class="org">Projetos para clientes</p>
           <ul>
-            <li>Desenvolvimento e manutenção de APIs REST em Java 17/21 com Spring Boot.</li>
-            <li>Levantamento de requisitos direto com clientes, traduzindo necessidades de negócio em soluções técnicas.</li>
-            <li>Uso de assistentes de IA (Claude e Cursor) para acelerar desenvolvimento, revisão de código e criação de testes.</li>
-            <li>Páginas responsivas em Angular integradas ao backend; versionamento com Git e containers com Docker.</li>
+            <li>Entreguei APIs REST em Java 17/21 com Spring Boot para 2 clientes, sendo o único responsável do levantamento de requisitos à publicação.</li>
+            <li>Melhorei a performance dos sites e corrigi erros, contribuindo para um aumento de 15% nas vendas de um cliente.</li>
+            <li>Organizei as APIs em camadas (controller, serviço, domínio e repositório), permitindo adicionar funcionalidades pedidas pelos clientes sem reescrever o código existente.</li>
+            <li>Escrevi testes unitários com JUnit 5 e Mockito nas regras de negócio, reduzindo erros antes da publicação.</li>
+            <li>Integrei o backend a telas em Angular e padronizei os ambientes com Docker e Git; usei IA (Claude, Cursor) para acelerar desenvolvimento e documentação.</li>
           </ul>
           <ul class="chips"><li>Java 21</li><li>Spring Boot</li><li>Angular</li><li>Docker</li><li>Claude</li><li>Cursor</li></ul>
         </div>
@@ -618,9 +626,10 @@
           <h3>Desenvolvedor Backend Java</h3>
           <p class="org">ICTI Solucion</p>
           <ul>
-            <li>Endpoints REST com Java, Spring Boot e Spring Data JPA.</li>
-            <li>Autenticação e autorização com Spring Security e JWT.</li>
-            <li>Modelagem do banco relacional e consultas SQL em PostgreSQL; desenvolvimento do site institucional da empresa.</li>
+            <li>Desenvolvi cerca de 10 endpoints REST com Java, Spring Boot e Spring Data JPA, aprovados no fluxo de revisão de código da equipe e publicados em produção.</li>
+            <li>Implementei autenticação e autorização com Spring Security e JWT (emissão e validação de token, filtros e controle de acesso por perfil), garantindo que só usuários autorizados acessassem os dados.</li>
+            <li>Modelei o banco relacional em PostgreSQL (tabelas, chaves e relacionamentos) e escrevi as consultas SQL que sustentam os endpoints da aplicação.</li>
+            <li>Desenvolvi e publiquei o site institucional da empresa.</li>
           </ul>
           <ul class="chips"><li>Spring Data JPA</li><li>Spring Security</li><li>JWT</li><li>PostgreSQL</li></ul>
         </div>
@@ -639,8 +648,8 @@
         <h3>FoodAI</h3>
         <p class="kind">Assistente virtual com IA generativa</p>
         <ul class="pts">
-          <li>Integra o LLM Google Gemini a uma aplicação Spring Boot por meio do LangChain4j.</li>
-          <li>Function Calling permite que a IA execute funções da aplicação e consulte dados reais, ligando a IA às regras de negócio.</li>
+          <li>Integrei o LLM Google Gemini a uma aplicação Spring Boot com LangChain4j.</li>
+          <li>Function Calling: a IA chama métodos Java e consulta dados reais do MySQL, respondendo com informações do sistema em vez de texto genérico.</li>
           <li>Persistência em MySQL e execução em containers Docker.</li>
         </ul>
         <ul class="chips"><li>Java</li><li>Spring Boot</li><li>LangChain4j</li><li>Gemini API</li><li>MySQL</li><li>Docker</li></ul>
@@ -658,7 +667,7 @@
       <article class="proj">
         <h3>Banking-Service</h3>
         <p class="kind">Sistema bancário em microsserviços</p>
-        <p>Microsserviços com dois tipos de comunicação, métricas com Micrometer e containerização com Docker.</p>
+        <p>2 microsserviços independentes, publicados e escalados separadamente. REST Client para chamadas síncronas e Kafka e RabbitMQ para eventos assíncronos, de modo que uma falha em um serviço não derruba o outro. Métricas com Micrometer e ambiente completo com Docker.</p>
         <div class="lanes" aria-label="Tipos de comunicação">
           <div><span>Serviço A</span><i>REST Client</i><span>Serviço B</span></div>
           <div><span>Serviço A</span><i>Kafka / RabbitMQ</i><span>Serviço B</span></div>
@@ -668,7 +677,7 @@
       <article class="proj">
         <h3>CleanArchitectureCrudUsuarios</h3>
         <p class="kind">API REST de gestão de usuários</p>
-        <p>API REST com Clean Architecture e princípios SOLID: regras de negócio isoladas do framework e do banco, cobertas por testes unitários com JUnit 5 e Mockito.</p>
+        <p>API REST com Clean Architecture e SOLID: casos de uso isolados do framework, do banco e da camada web por interfaces. Cerca de 80% de cobertura de testes unitários com JUnit 5 e Mockito, sem depender de banco ou servidor.</p>
         <div class="lanes" aria-label="Camadas">
           <div><span>Controller</span><i>→</i><span>Caso de uso</span><i>→</i><span>Gateway</span></div>
         </div>
@@ -681,10 +690,18 @@
   <section class="sec wrap on-paper" id="formacao">
     <div class="sec-head"><h2>Formação</h2></div>
     <ul class="edu">
-      <li class="next"><b>Bacharelado em Engenharia de Software</b><span class="school">FIAP</span><span class="date">fev/2027 a dez/2030 (previsão)</span></li>
-      <li><b>Pós-graduação em Arquitetura e Desenvolvimento Java</b><span class="school">FIAP</span><span class="date">Concluída em jun/2026</span></li>
-      <li><b>Bacharelado em Ciência da Computação</b><span class="school">Centro Universitário FAM</span><span class="date">Concluído em dez/2024</span></li>
+      <li class="next"><b>Bacharelado em Engenharia de Software</b><span class="school">FIAP · previsão de início em fevereiro de 2027</span><span class="date">fev/2027 a dez/2030</span></li>
+      <li><b>Pós-graduação em Arquitetura e Desenvolvimento Java</b><span class="school">FIAP · arquitetura de software, microsserviços, Spring Boot, Clean Architecture, mensageria e containers</span><span class="date">set/2025 a jun/2026</span></li>
+      <li><b>Bacharelado em Ciência da Computação</b><span class="school">Centro Universitário FAM · algoritmos, estruturas de dados, banco de dados, engenharia de software e orientação a objetos</span><span class="date">fev/2021 a dez/2024</span></li>
     </ul>
+    <h3 class="courses-title">Cursos complementares (DIO)</h3>
+    <dl class="courses">
+      <div><dt>Bootcamps</dt><dd>Itaú: Java com Inteligência Artificial · Globant: Java e Spring Boot AI Developer · Bradesco: GenAI e Dados · iFood: Potência Tech Angular Developer · TQI: Fullstack Developer</dd></div>
+      <div><dt>Java</dt><dd>Sintaxe, estruturas de controle, classes e encapsulamento, herança e polimorfismo, interfaces e lambda, desafios de código no setor bancário</dd></div>
+      <div><dt>IA e prompts</dt><dd>Engenharia de Prompts com Claude, técnicas de engenharia de prompt, fundamentos de LLMs, IA generativa e agentes, times de agentes de código</dd></div>
+      <div><dt>Dados e Python</dt><dd>Engenharia de Dados com Python, linguagem Python, bancos de dados relacionais (SQL), Excel 365</dd></div>
+      <div><dt>Cloud e Git</dt><dd>AWS Well-Architected Framework, nuvem AWS, Git e GitHub, contribuição em projeto open source</dd></div>
+    </dl>
   </section>
 
   <section class="sec wrap on-paper" id="habilidades">
@@ -711,6 +728,7 @@
 <span class="p">|  \-</span> Angular</pre>
 <pre class="tree"><span class="p">+-</span> <span class="g">dados-e-arquitetura</span>
 <span class="p">|  +-</span> PostgreSQL, MySQL, MongoDB
+<span class="p">|  +-</span> Python, Power BI
 <span class="p">|  +-</span> APIs REST
 <span class="p">|  +-</span> Microsserviços
 <span class="p">|  +-</span> Kafka, RabbitMQ
